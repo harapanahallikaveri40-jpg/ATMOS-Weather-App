@@ -1,0 +1,598 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102747">
+
+    <title>ATMOS | Weather Experience</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Leaflet Map CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">☀</div>
+            <span>ATMOS</span>
+        </div>
+
+        <div class="side-label">MENU</div>
+
+        <nav>
+            <button class="nav-item active" data-section="weather">
+                <span>◈</span> Weather
+            </button>
+
+            <button class="nav-item" data-section="map-section">
+                <span>⌖</span> Weather Map
+            </button>
+
+            <button class="nav-item" data-section="about-section">
+                <span>ⓘ</span> About
+            </button>
+
+            <button class="nav-item" data-section="settings-section">
+                <span>⚙</span> Settings
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="mini-card">
+                <span class="mini-icon">🌤️</span>
+                <p>
+                    Weather changes.<br>
+                    <strong>Stay prepared.</strong>
+                </p>
+            </div>
+
+            <div class="version">ATMOS WEATHER v2.0</div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div>
+                <p class="eyebrow">YOUR PERSONAL WEATHER STATION</p>
+                <h1>Weather Dashboard</h1>
+            </div>
+
+            <div class="top-actions">
+
+                <!-- CITY SEARCH -->
+                <div class="search-box">
+                    <span>⌕</span>
+
+                    <input
+                        type="text"
+                        id="cityInput"
+                        placeholder="Search any city..."
+                        autocomplete="off"
+                    >
+
+                    <button id="searchBtn">Search</button>
+                </div>
+
+                <!-- ALERT BUTTON -->
+                <button
+                    class="icon-button"
+                    id="alertButton"
+                    title="Weather alerts"
+                >
+                    ♧
+
+                    <span
+                        id="alertBadge"
+                        class="alert-badge hidden"
+                    ></span>
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- WEATHER DASHBOARD -->
+        <section id="weather" class="page-section">
+
+            <!-- WELCOME -->
+            <div class="welcome-row">
+
+                <div>
+                    <p class="muted">CURRENT WEATHER</p>
+
+                    <h2 id="cityName">Loading location...</h2>
+
+                    <p class="muted" id="dateText">--</p>
+                </div>
+
+                <button
+                    class="location-button"
+                    id="currentLocationBtn"
+                >
+                    ⌖ Use my location
+                </button>
+
+            </div>
+
+
+            <!-- MAIN WEATHER CARD -->
+            <div class="weather-hero">
+
+                <div class="hero-left">
+
+                    <p class="muted">NOW</p>
+
+                    <div class="temperature">
+                        <span id="temperature">--</span>
+                        <sup>°C</sup>
+                    </div>
+
+                    <h2 id="weatherDescription">
+                        Loading weather...
+                    </h2>
+
+                    <p class="feels">
+                        Feels like
+                        <strong id="feelsLike">--°</strong>
+                    </p>
+
+                </div>
+
+
+                <div class="hero-right">
+
+                    <div
+                        class="weather-illustration"
+                        id="weatherIcon"
+                    >
+                        🌤️
+                    </div>
+
+                </div>
+
+
+                <!-- WEATHER INFORMATION -->
+                <div class="hero-footer">
+
+                    <div>
+                        <span>🌡️</span>
+                        <p>High / Low</p>
+                        <strong id="highLow">--° / --°</strong>
+                    </div>
+
+                    <div>
+                        <span>💧</span>
+                        <p>Humidity</p>
+                        <strong id="humidity">--%</strong>
+                    </div>
+
+                    <div>
+                        <span>💨</span>
+                        <p>Wind speed</p>
+                        <strong id="wind">-- km/h</strong>
+                    </div>
+
+                    <div>
+                        <span>🌤️</span>
+                        <p>UV Index</p>
+                        <strong id="uv">--</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- 7 DAY FORECAST -->
+            <div class="section-heading">
+
+                <div>
+                    <p class="muted">WEATHER FORECAST</p>
+                    <h2>Next 7 Days</h2>
+                </div>
+
+            </div>
+
+            <div
+                class="forecast-grid"
+                id="forecastGrid"
+            >
+
+                <div class="loading-card">
+                    Loading forecast...
+                </div>
+
+            </div>
+
+
+            <!-- TEMPERATURE GRAPH -->
+            <div class="section-heading">
+
+                <div>
+                    <p class="muted">WEATHER ANALYTICS</p>
+                    <h2>Temperature Trends</h2>
+                </div>
+
+            </div>
+
+            <div class="graph-card">
+
+                <div class="graph-header">
+
+                    <div>
+                        <h3>7-Day Temperature</h3>
+
+                        <p class="muted">
+                            Daily high and low temperatures
+                        </p>
+                    </div>
+
+                    <span class="graph-label">°C</span>
+
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="temperatureChart"></canvas>
+                </div>
+
+            </div>
+
+
+            <!-- WEATHER DETAILS -->
+            <div class="section-heading">
+
+                <div>
+                    <p class="muted">WEATHER DETAILS</p>
+                    <h2>Today's Highlights</h2>
+                </div>
+
+            </div>
+
+
+            <div class="details-grid">
+
+                <div class="detail-card">
+
+                    <div class="detail-top">
+                        <span>💧</span>
+                        <p>Humidity</p>
+                    </div>
+
+                    <h2 id="humidityDetail">--%</h2>
+
+                    <p class="muted">Current humidity</p>
+
+                </div>
+
+
+                <div class="detail-card">
+
+                    <div class="detail-top">
+                        <span>🌬️</span>
+                        <p>Wind speed</p>
+                    </div>
+
+                    <h2 id="windDetail">-- km/h</h2>
+
+                    <p class="muted">Current wind speed</p>
+
+                </div>
+
+
+                <div class="detail-card">
+
+                    <div class="detail-top">
+                        <span>🌧️</span>
+                        <p>Rain probability</p>
+                    </div>
+
+                    <h2 id="rainDetail">--%</h2>
+
+                    <p class="muted">Chance of precipitation</p>
+
+                </div>
+
+
+                <div class="detail-card">
+
+                    <div class="detail-top">
+                        <span>🌤️</span>
+                        <p>UV Index</p>
+                    </div>
+
+                    <h2 id="uvDetail">--</h2>
+
+                    <p class="muted">Current UV level</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- WEATHER MAP -->
+        <section
+            id="map-section"
+            class="page-section hidden"
+        >
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="muted">LIVE LOCATION</p>
+
+                    <h2>Weather Map</h2>
+
+                    <p class="muted">
+                        Map displays the city you searched for.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="map-info">
+
+                <span>📍</span>
+
+                <div>
+                    <strong id="mapCityName">Current city</strong>
+
+                    <p id="mapCoordinates">
+                        Coordinates loading...
+                    </p>
+                </div>
+
+            </div>
+
+            <div id="map"></div>
+
+        </section>
+
+
+        <!-- ABOUT PAGE -->
+        <section
+            id="about-section"
+            class="page-section hidden"
+        >
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="muted">ABOUT ATMOS</p>
+                    <h2>Weather, made simple.</h2>
+                </div>
+
+            </div>
+
+
+            <div class="about-card">
+
+                <div class="about-symbol">🌤️</div>
+
+                <h2>Welcome to ATMOS</h2>
+
+                <p>
+                    ATMOS is a modern weather dashboard designed
+                    to help you understand current weather
+                    conditions and upcoming forecasts.
+                </p>
+
+
+                <div class="about-features">
+
+                    <div>🌤️ Real-time weather information</div>
+
+                    <div>🗺️ Interactive city location map</div>
+
+                    <div>🔔 Weather condition alerts</div>
+
+                    <div>📅 Seven-day weather forecast</div>
+
+                    <div>📍 Search cities around the world</div>
+
+                    <div>📊 Temperature analytics graph</div>
+
+                </div>
+
+                <p class="muted">
+                    Weather data powered by Open-Meteo.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- SETTINGS PAGE -->
+        <section
+            id="settings-section"
+            class="page-section hidden"
+        >
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="muted">PREFERENCES</p>
+                    <h2>Settings</h2>
+                </div>
+
+            </div>
+
+
+            <div class="settings-card">
+
+                <!-- TEMPERATURE UNIT -->
+                <div class="setting-row">
+
+                    <div>
+                        <h3>Temperature unit</h3>
+
+                        <p class="muted">
+                            Choose your preferred temperature unit.
+                        </p>
+                    </div>
+
+                    <select id="temperatureUnit">
+
+                        <option value="celsius">
+                            Celsius (°C)
+                        </option>
+
+                        <option value="fahrenheit">
+                            Fahrenheit (°F)
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- NOTIFICATIONS -->
+                <div class="setting-row">
+
+                    <div>
+                        <h3>Weather notifications</h3>
+
+                        <p class="muted">
+                            Show alerts when weather conditions
+                            require attention.
+                        </p>
+                    </div>
+
+                    <label class="switch">
+
+                        <input
+                            type="checkbox"
+                            id="notificationsToggle"
+                            checked
+                        >
+
+                        <span class="slider"></span>
+
+                    </label>
+
+                </div>
+
+
+                <!-- CLEAR ALERT HISTORY -->
+                <div class="setting-row">
+
+                    <div>
+                        <h3>Clear viewed alerts</h3>
+
+                        <p class="muted">
+                            Reset previously viewed alert history.
+                        </p>
+                    </div>
+
+                    <button
+                        class="secondary-button"
+                        id="clearAlertsBtn"
+                    >
+                        Clear history
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+
+            <span>ATMOS WEATHER</span>
+
+            <span>Made for a better forecast ☁️</span>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- WEATHER NOTIFICATION MODAL -->
+<div
+    class="modal-overlay hidden"
+    id="notificationModal"
+>
+
+    <div class="notification-modal">
+
+        <div class="modal-header">
+
+            <div>
+                <p class="muted">WEATHER NOTIFICATIONS</p>
+                <h2>Weather Alerts</h2>
+            </div>
+
+            <button
+                class="close-button"
+                id="closeModal"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <div id="notificationList"></div>
+
+
+        <p
+            class="no-alerts hidden"
+            id="noAlertsMessage"
+        >
+            No active weather alerts for this location.
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- TOAST MESSAGE -->
+<div class="toast" id="toast"></div>
+
+
+<!-- JAVASCRIPT LIBRARIES -->
+
+<!-- Leaflet Map -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<!-- Chart.js Graph -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Main JavaScript -->
+<script src="script.js"></script>
+
+</body>
+</html>
